@@ -9,7 +9,7 @@
 // detalles del host). Como el `home_domain` lo elige quien controla la cuenta,
 // la descarga del toml no sigue redirecciones y rechaza dominios internos.
 
-import { TESTNET, type Red } from "./anclaje";
+import { TESTNET, type Red } from "./anclaje.js";
 
 export type EstadoVinculo =
   /** La cuenta declara un dominio y ese dominio la lista en ACCOUNTS. */

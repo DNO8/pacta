@@ -18,8 +18,8 @@
 // - El borrado a pedido de las dos Partes salió del SDK (P11): queda en
 //   backlog con respaldo previo, acta, 14 días de arrepentimiento y registro.
 
-import type { RolParte } from "./documento";
-import type { AlmacenIntegrador } from "./integrador";
+import type { RolParte } from "./documento.js";
+import type { AlmacenIntegrador } from "./integrador.js";
 
 export const FUNDAMENTO_RETENCION =
   "Ley 19.628, art. 7 inc. 2 numeral vi (texto de la Ley 21.719, vigente desde el 1-12-2026): el tratamiento es necesario para la formulación, ejercicio o defensa de una reclamación administrativa o judicial. Hasta esa fecha rige el art. 12 inc. 4 del texto original, que admite el bloqueo en lugar de la eliminación";

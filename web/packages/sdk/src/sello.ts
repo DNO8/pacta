@@ -6,9 +6,9 @@
 //
 // Sin la Sal, nadie puede recalcular ni reconocer el Sello.
 
-import { aHex, concatenar, deHex, aleatorio, igualesTiempoConstante, sha256, utf8 } from "./bytes";
-import { documentoCanonico, type Documento } from "./documento";
-import type { ReferenciaPlantilla } from "./plantilla";
+import { aHex, concatenar, deHex, aleatorio, igualesTiempoConstante, sha256, utf8 } from "./bytes.js";
+import { documentoCanonico, type Documento } from "./documento.js";
+import type { ReferenciaPlantilla } from "./plantilla.js";
 
 /** Estados que anclaban los sellos antiguos. El lector los acepta y los ignora; el SDK ya no los ancla. */
 const ESTADOS_LEGADOS = ["vigente", "pagado", "resciliado", "bloqueado"];

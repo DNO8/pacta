@@ -6,9 +6,9 @@
 // base el atacante tendría todo (propuesta P6, en evaluación). Con su key
 // share y la de una Parte se recupera el contrato; con una sola, no.
 
-import type { TextoCifrado } from "./custodia";
-import type { RegistroSupresion } from "./borrado";
-import { contieneRut } from "./identidad";
+import type { TextoCifrado } from "./custodia.js";
+import type { RegistroSupresion } from "./borrado.js";
+import { contieneRut } from "./identidad.js";
 
 export interface VinculoPersonaClave {
   rol: "acreedor" | "deudor";

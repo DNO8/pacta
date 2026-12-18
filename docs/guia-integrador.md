@@ -140,3 +140,56 @@ Si todas las copias del Respaldo se pierden, el Sello queda en cadena pero sin D
 - Lectura vía RPC en vez de Horizon.
 - Verificación de la passkey en cadena (`firma.ts`: solo queda registrada en el Documento).
 - Guías oficiales de wallet y smart accounts de las Stellar skills no se aplicaron: la integración no usa wallet del usuario `[?]`.
+
+### Verificar un respaldo sin depender del integrador original
+
+El receptor conserva el respaldo en privado. Fija la referencia esperada
+(red y transacción) por un canal independiente del archivo, y consulta una
+fuente de historial confiable de esa red. Un archivo y un hash local editados
+juntos no sustituyen el registro original.
+
+```ts
+import {
+  leerRespaldo, leerSello, TESTNET, verificarRespaldoIndependiente,
+} from "@pacta/sdk";
+
+// La UI obtiene textoLocal y txEsperadaPorCanalIndependiente por separado.
+const respaldo = leerRespaldo(textoLocal);
+const esperado = { red: "testnet", tx: txEsperadaPorCanalIndependiente } as const;
+const verificacion = await verificarRespaldoIndependiente(respaldo, esperado, async ref => {
+  // Configuración fija y de confianza; no se toma del respaldo.
+  const anclaje = await leerSello(ref.tx, TESTNET);
+  return anclaje ? { red: TESTNET.nombre, anclaje } : null;
+});
+```
+
+La consulta recibe solo red y transacción. Documento, firmas y sal permanecen
+en el proceso del receptor. `sin_evidencia` es indeterminado, no prueba de
+manipulación; `fuera_de_alcance` indica que la referencia no corresponde.
+`no_coincide` significa que el respaldo no pasó la validación contra el sello.
+`verificado` mantiene las comprobaciones de firmas y plantilla del verificador
+canónico. La fecha depende de la fuente de historial: este adaptador no es una
+prueba criptográfica de consenso, identidad civil, entrega o pago.
+
+#### Instalar y probar un tarball local
+
+Con Node 22.12 o más reciente dentro de la serie 22, desde la raíz del repo:
+
+```sh
+cd web/packages/sdk
+npm ci --ignore-scripts
+npm pack
+```
+
+En otro directorio, fuera del repositorio, crea un `package.json` con
+`{"private":true,"type":"module"}` e instala el archivo generado:
+
+```sh
+npm install --ignore-scripts /ruta/al/pacta-sdk-0.1.0.tgz
+node consumer-smoke.mjs
+```
+
+Copia `web/packages/sdk/examples/consumer-smoke.mjs` a ese directorio.
+El ejemplo importa `@pacta/sdk` por su entrada ESM pública y usa datos
+ficticios, sin hacer peticiones a Stellar. La prueba solo usa el archivo
+local; el paquete queda marcado como privado y no se publica en npm.

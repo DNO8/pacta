@@ -11,7 +11,7 @@
 // persona.
 
 import { Asset, BASE_FEE, Horizon, Keypair, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
-import { TESTNET, type Red } from "./anclaje";
+import { TESTNET, type Red } from "./anclaje.js";
 
 export interface PagoDetectado {
   tx: string;

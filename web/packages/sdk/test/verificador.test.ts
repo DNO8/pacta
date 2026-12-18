@@ -7,6 +7,7 @@ import {
   firmarDocumento,
   generarSal,
   leerRespaldo,
+  verificarRespaldoIndependiente,
   nuevaClaveContrato,
   type SelloEnCadena,
 } from "../src";
@@ -82,5 +83,60 @@ describe("Verificador (sin red)", () => {
     expect(() => leerRespaldo('{"a":1}')).toThrow(/respaldo/);
     expect(() => leerRespaldo("no es json")).toThrow(/respaldo/);
     expect(() => leerRespaldo(JSON.stringify(armarRespaldo(doc, "xyz", "t")))).toThrow(/respaldo/);
+  });
+});
+
+describe("SDK consumer: independent verification", () => {
+  const tx = "a".repeat(64);
+  const expected = { red: "testnet", tx } as const;
+  async function fixture() {
+    const { doc, sal, enCadena } = await contratoFirmado();
+    const respaldo = armarRespaldo(doc, sal, tx);
+    const anclaje = { ...enCadena, tx };
+    return { respaldo, anclaje };
+  }
+
+  it("passes only the independently scoped reference and validates a signed document", async () => {
+    const { respaldo, anclaje } = await fixture();
+    const r = await verificarRespaldoIndependiente(respaldo, expected, async ref => {
+      expect(ref).toEqual(expected);
+      expect(Object.keys(ref).sort()).toEqual(["red", "tx"]);
+      respaldo.sal = "b".repeat(64); // Changes while awaiting must not change the snapshot.
+      return { red: "testnet", anclaje };
+    });
+    expect(r.estado).toBe("verificado");
+  });
+
+  it("does not call the resolver for a substituted reference", async () => {
+    const { respaldo } = await fixture();
+    let called = false;
+    const r = await verificarRespaldoIndependiente({ ...respaldo, tx: "b".repeat(64) }, expected, async () => {
+      called = true; return null;
+    });
+    expect(r.estado).toBe("fuera_de_alcance");
+    expect(called).toBe(false);
+  });
+
+  it("fails closed on malformed resolver payloads", async () => {
+    const { respaldo, anclaje } = await fixture();
+    for (const evidence of ["malformed", [], { red: "testnet" }, {
+      red: "testnet", anclaje: { ...anclaje, sello: undefined },
+    }]) {
+      const resolver = async () => evidence as unknown as { red: "testnet"; anclaje: SelloEnCadena };
+      expect((await verificarRespaldoIndependiente(respaldo, expected, resolver)).estado).toBe("sin_evidencia");
+    }
+  });
+
+  it("distinguishes mismatch, unavailable and incorrect resolver scope", async () => {
+    const { respaldo, anclaje } = await fixture();
+    const verify = verificarRespaldoIndependiente;
+    expect((await verify({ ...respaldo, sal: "b".repeat(64) }, expected, async () => ({
+      red: "testnet", anclaje,
+    }))).estado).toBe("no_coincide");
+    expect((await verify(respaldo, expected, async () => { throw new Error("unavailable"); })).estado).toBe("sin_evidencia");
+    expect((await verify(respaldo, expected, async () => ({ red: "mainnet", anclaje }))).estado).toBe("fuera_de_alcance");
+    expect((await verify(respaldo, expected, async () => ({
+      red: "testnet", anclaje: { ...anclaje, tx: "b".repeat(64) },
+    }))).estado).toBe("fuera_de_alcance");
   });
 });

@@ -1,7 +1,7 @@
 // Identidad: la verifica el Integrador (cédula, selfie, Soyio, Veriff…), no el
 // SDK. El SDK recibe solo un identificador de verificación opaco, nunca el RUT.
 
-import { aleatorio } from "./bytes";
+import { aleatorio } from "./bytes.js";
 
 const ALFABETO = "abcdefghijklmnopqrstuvwxyz0123456789";
 const RE_RUT = /\b\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]\b/;

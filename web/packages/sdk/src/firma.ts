@@ -9,8 +9,8 @@
 // iteración no se verifica on-chain; queda registrada en el Documento.
 
 import { Keypair } from "@stellar/stellar-sdk";
-import { aBase64, aHex, aleatorio, concatenar, deBase64, sha256, utf8 } from "./bytes";
-import { contenidoFirmable, type Autorizacion, type Documento, type FirmaParte, type RolParte } from "./documento";
+import { aBase64, aHex, aleatorio, concatenar, deBase64, sha256, utf8 } from "./bytes.js";
+import { contenidoFirmable, type Autorizacion, type Documento, type FirmaParte, type RolParte } from "./documento.js";
 
 const PREFIJO_SEP53 = utf8("Stellar Signed Message:\n");
 
