@@ -22,8 +22,8 @@ import {
   TransactionBuilder,
   BASE_FEE,
 } from "@stellar/stellar-sdk";
-import { aBase64, aHex, deBase64, deHex, deUtf8 } from "./bytes";
-import { construirSello, leerMetadatosSello, metadatosSello, type Sello } from "./sello";
+import { aBase64, aHex, deBase64, deHex, deUtf8 } from "./bytes.js";
+import { construirSello, leerMetadatosSello, metadatosSello, type Sello } from "./sello.js";
 
 export interface Red {
   nombre: "testnet" | "mainnet";

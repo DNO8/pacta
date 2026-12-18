@@ -4,14 +4,14 @@
 // Forma canónica JCS (RFC 8785): claves ordenadas, sin espacios. Dos
 // implementaciones del mismo documento dan los mismos bytes y el mismo Sello.
 
-import { aHex, aleatorio } from "./bytes";
+import { aHex, aleatorio } from "./bytes.js";
 import {
   generarTexto,
   PLANTILLA_PRESTAMO,
   validarParametros,
   type ParametrosPrestamo,
   type ReferenciaPlantilla,
-} from "./plantilla";
+} from "./plantilla.js";
 
 export const PERFIL_DOCUMENTO = "pacta/documento/1";
 

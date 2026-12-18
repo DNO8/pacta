@@ -7,8 +7,8 @@
 // como borrar (EDPB §51).
 
 import { combine, split } from "shamir-secret-sharing";
-import { aBase64, aleatorio, deBase64, deUtf8, utf8 } from "./bytes";
-import { canonicalizar, type Documento } from "./documento";
+import { aBase64, aleatorio, deBase64, deUtf8, utf8 } from "./bytes.js";
+import { canonicalizar, type Documento } from "./documento.js";
 
 /** Quién tiene una key share: las dos Partes y el Integrador. */
 export type Rol = "acreedor" | "deudor" | "integrador";

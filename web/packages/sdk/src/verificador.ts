@@ -2,11 +2,11 @@
 // cuándo existe el documento. No depende de nadie: recalcula el Sello y lo
 // compara con lo que está en la cadena.
 
-import { leerSello, TESTNET, type Anclaje, type Red, type SelloEnCadena } from "./anclaje";
-import { estaCompleto, PERFIL_DOCUMENTO, type Documento } from "./documento";
-import { verificarFirmas } from "./firma";
-import { generarTexto, ID_PLANTILLA_PRESTAMO } from "./plantilla";
-import { calcularCompromiso, referenciaPlantilla } from "./sello";
+import { leerSello, TESTNET, type Anclaje, type Red, type SelloEnCadena } from "./anclaje.js";
+import { estaCompleto, PERFIL_DOCUMENTO, type Documento } from "./documento.js";
+import { verificarFirmas } from "./firma.js";
+import { generarTexto, ID_PLANTILLA_PRESTAMO } from "./plantilla.js";
+import { calcularCompromiso, referenciaPlantilla } from "./sello.js";
 
 export interface RespaldoContrato {
   perfil: "pacta/respaldo/1";

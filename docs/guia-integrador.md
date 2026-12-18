@@ -170,3 +170,26 @@ manipulación; `fuera_de_alcance` indica que la referencia no corresponde.
 `verificado` mantiene las comprobaciones de firmas y plantilla del verificador
 canónico. La fecha depende de la fuente de historial: este adaptador no es una
 prueba criptográfica de consenso, identidad civil, entrega o pago.
+
+#### Instalar y probar un tarball local
+
+Con Node 22.12 o más reciente dentro de la serie 22, desde la raíz del repo:
+
+```sh
+cd web/packages/sdk
+npm ci --ignore-scripts
+npm pack
+```
+
+En otro directorio, fuera del repositorio, crea un `package.json` con
+`{"private":true,"type":"module"}` e instala el archivo generado:
+
+```sh
+npm install --ignore-scripts /ruta/al/pacta-sdk-0.1.0.tgz
+node consumer-smoke.mjs
+```
+
+Copia `web/packages/sdk/examples/consumer-smoke.mjs` a ese directorio.
+El ejemplo importa `@pacta/sdk` por su entrada ESM pública y usa datos
+ficticios, sin hacer peticiones a Stellar. La prueba solo usa el archivo
+local; el paquete queda marcado como privado y no se publica en npm.

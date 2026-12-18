@@ -1,7 +1,7 @@
 // Modified work for DNO8/pacta, Apache-2.0; uses the existing Sello v1 verifier.
-import type { SelloEnCadena } from "./anclaje";
-import { VERSION_SELLO } from "./sello";
-import { compararConSello, type RespaldoContrato, type ResultadoVerificacion } from "./verificador";
+import type { SelloEnCadena } from "./anclaje.js";
+import { VERSION_SELLO } from "./sello.js";
+import { compararConSello, type RespaldoContrato, type ResultadoVerificacion } from "./verificador.js";
 
 export type ReferenciaIndependiente = Readonly<Pick<RespaldoContrato, "red" | "tx">>;
 export type ResolverSello = (referencia: ReferenciaIndependiente) => Promise<
