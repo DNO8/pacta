@@ -68,7 +68,7 @@ _En desuso desde el 25-sep._ Era resciliación seguida del borrado; hoy la resci
 _Evitar_: burn, destrucción
 
 **Bloqueo**:
-Respuesta del Integrador cuando una Parte sola pide borrar (art. 8 ter): congela el contrato, que no se abre por el flujo normal mientras dure, y va con una negativa fundada y aviso de reclamo ante la Agencia (art. 11). Deja un registro con id, fecha, forma de autenticación y decisión, sin contenido. 
+Flujo experimental en que el Integrador congela el acceso normal mientras revisa una solicitud. Conserva un registro mínimo de la decisión sin incluir el contenido del contrato. No implica rechazar la solicitud ni determina la vía de reclamación. 
 
 ## Relaciones
 
@@ -76,12 +76,14 @@ Respuesta del Integrador cuando una Parte sola pide borrar (art. 8 ter): congela
 - Un **Contrato** tiene un **Documento completo** y un solo **Sello**, el del contrato firmado; los cambios de **Estado** no se anclan. 
 - El **Integrador** guarda solo el texto cifrado, su porción de la clave (2 de 3) y el **Vínculo persona-clave**; nunca la **Sal** ni el **Documento completo** en claro. Cada **Parte** guarda su **Respaldo del contrato**. 
 - El **Borrado** nunca es de oficio, y el SDK tampoco lo ejecuta a pedido de las dos **Partes** (backlog). 
-- Una solicitud de borrado de una sola **Parte** termina en **Bloqueo** y negativa fundada: el contrato es prueba para ambas (Ley 19.628, art. 7 inc. 2 numeral vi, texto de la Ley 21.719, vigente desde el 1-12-2026; hasta esa fecha, art. 12 inc. 4). 
+- El **Integrador** evalúa cada solicitud de una **Parte**; el SDK no dicta un rechazo automático.
+
+En Chile, la [Ley 21.855](https://www.bcn.cl/leychile/navegar?idNorma=1230520) fijó el 15 de octubre de 2027 como fecha de entrada en vigor de la Ley 21.719. Hasta entonces rige el texto vigente de la Ley 19.628. El prototipo no determina por sí solo si corresponde conservar, bloquear o suprimir datos.
 
 ## Diálogo de ejemplo
 
 > **Dev:** "Si el deudor pide borrar su **Contrato**, ¿el **Integrador** lo borra?"
-> **Experto legal:** "No. El **Integrador**, como **Árbitro**, lo bloquea y responde una negativa fundada: el contrato es la prueba de las dos **Partes** ante un reclamo (art. 7 inc. 2 numeral vi, texto de la Ley 21.719). Le avisa que puede reclamar ante la Agencia. Tampoco borra de oficio, ni al prescribir."
+> **Respuesta de diseño:** "El SDK no decide automáticamente. El Integrador revisa el caso según las reglas aplicables y documenta qué corresponde hacer con sus copias."
 > **Dev:** "¿Y el **Sello**?"
 > **Experto legal:** "Queda. Es un dato seudonimizado: sin la **Sal**, nadie puede saber de qué **Contrato** era."
 
