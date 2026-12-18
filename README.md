@@ -30,9 +30,10 @@ respaldo; la custodia cifrada con la clave repartida 2 de 3 es un módulo opcion
 las Partes la verifica el Integrador con su propio KYC y responde por ella. En juicio, quien litiga
 presenta Documento y Sal y cualquiera recalcula el Sello, que prueba que el
 documento existía en esa fecha y que nadie lo cambió. El Sello es un dato
-seudonimizado. Nadie borra la prueba por su cuenta. Con el módulo de borrado, si una Parte pide borrar
-sola, el Integrador bloquea el contrato y responde con el fundamento (Ley 19.628,
-art. 7 inc. 2 numeral vi, texto de la Ley 21.719, vigente desde el 1-12-2026).
+seudonimizado. Nadie borra la prueba por su cuenta. El módulo experimental de borrado contempla que el Integrador revise las solicitudes antes de decidir qué datos conservar o suprimir.
+
+En Chile, la [Ley 21.855](https://www.bcn.cl/leychile/navegar?idNorma=1230520) fijó el 15 de octubre de 2027 como fecha de entrada en vigor de la Ley 21.719. Hasta entonces rige el texto vigente de la Ley 19.628. El prototipo no determina por sí solo si corresponde conservar, bloquear o suprimir datos.
+
 Plantillas según el estándar abierto del Accord Project.
 
 La demo muestra el préstamo de Ana a Larry paso a paso, en dos teléfonos:
