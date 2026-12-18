@@ -14,3 +14,5 @@ export * from "./integrador";
 export * from "./borrado";
 export * from "./identidad";
 export * from "./cuenta";
+
+export * from "./verificacion-independiente";
